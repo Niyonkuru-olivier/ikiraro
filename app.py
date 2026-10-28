@@ -570,6 +570,8 @@ def test_db():
     results = {"connected": False, "error": None, "tables": [], "users_count": 0}
     try:
         from sqlalchemy import text as _text, inspect
+import utils.transport
+import utils.session
         db.session.execute(_text("SELECT 1"))
         results["connected"] = True
         results["tables"]    = inspect(db.engine).get_table_names()
